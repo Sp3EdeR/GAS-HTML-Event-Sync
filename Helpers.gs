@@ -133,19 +133,7 @@ function fetchSourceData(sourceCalendarData){
   for (var data of sourceCalendarData){
     const url = data["src"];
     const regex = data["regex"];
-    var params = undefined;
-    if ("postPayload" in data){
-      params = {
-        method: "post",
-        payload: data["postPayload"]
-      }
-      if ("postContentType" in data){
-        params["contentType"] = data["postContentType"]
-      }
-      if ("headers" in data){
-        params["headers"] = data["headers"]
-      }
-    }
+    const params = data["fetchParams"];
     
     callWithBackoff(function() {
       const textToEvents = text => {

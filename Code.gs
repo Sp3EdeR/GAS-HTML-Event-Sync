@@ -27,9 +27,7 @@ var sourceCalendars = [                // The urls that you want to parse get ev
                                        // The optional "preprocessor" configuration can be used to modify the fetched text before applying the regex.
                                        // The "regex" should contain named groups for: event "dtstart" and "dtend" date (required), event "summary" (required), event "link" (optional), and others.
                                        //   If the required fields cannot be captured by the regex, or they are in an invalid format, create formatters to reformat the data. Formatters are functions that can take the variables captured by the regex expression, and return desired value.
-                                       // The optional "postPayload" configuration can contain POST data in format: https://developers.google.com/apps-script/reference/url-fetch/url-fetch-app#fetchurl,-params.
-                                       // The optional "postContentType" configuration can be used when using postPayload.
-                                       // The optional "headers" configuration can be used to specify custom HTTP headers when fetching the source URL.
+// The optional "fetchParams" configuration is passed as-is to UrlFetchApp.fetch: https://developers.google.com/apps-script/reference/url-fetch/url-fetch-app#fetchurl,-params.
                                        // The optional "finalizeEvent" configuration can modify parsed ical events right after parsing.
   {
     "src": "https://example-server.com/calendar/",
