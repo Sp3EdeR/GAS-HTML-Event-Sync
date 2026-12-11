@@ -24,10 +24,11 @@
 var sourceCalendars = [                // The urls that you want to parse get events from, along with a regex for parsing them, and their target calendars (list a new row for each mapping)
                                        // If the url is not serving its content in the utf-8 encoding, the "charset" variable can specify a different encoding.
                                        // The "tz" configuration specifies a location to interpret the parsed times at. See the tzid.gs file for available time zones.
-                                       // The optional "preprocessor" configuration can be used to modify the fetched text before applying the regex.
+                                       // With a "regex", the optional "preprocessor" returns text for the regex to parse.
+                                       // Without a "regex", the "preprocessor" must return an array of event objects whose fields replace the named groups.
                                        // The "regex" should contain named groups for: event "dtstart" and "dtend" date (required), event "summary" (required), event "link" (optional), and others.
                                        //   If the required fields cannot be captured by the regex, or they are in an invalid format, create formatters to reformat the data. Formatters are functions that can take the variables captured by the regex expression, and return desired value.
-// The optional "fetchParams" configuration is passed as-is to UrlFetchApp.fetch: https://developers.google.com/apps-script/reference/url-fetch/url-fetch-app#fetchurl,-params.
+                                       // The optional "fetchParams" configuration is passed as-is to UrlFetchApp.fetch: https://developers.google.com/apps-script/reference/url-fetch/url-fetch-app#fetchurl,-params.
                                        // The optional "finalizeEvent" configuration can modify parsed ical events right after parsing.
   {
     "src": "https://example-server.com/calendar/",

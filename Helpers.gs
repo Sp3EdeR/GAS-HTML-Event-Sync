@@ -133,18 +133,13 @@ function fetchSourceData(sourceCalendarData){
   for (var data of sourceCalendarData){
     const url = data["src"];
     const regex = data["regex"];
+    const preprocessor = data["preprocessor"];
     const params = data["fetchParams"];
+
+    if (regex == null && !preprocessor)
+      throw new TypeError("A source must define a regex or a preprocessor: " + url);
     
     callWithBackoff(function() {
-      const textToEvents = text => {
-        if ("preprocessor" in data)
-          text = data["preprocessor"](text, url);
-        const events = Array.from(text.matchAll(regex), match => match.groups);
-        if (events.length == 0)
-          console.log("*** Warning: No events parsed from " + url);
-        return events;
-      }
-
       var text = "";
       if (url in sourceCache)
         text = sourceCache[url];
@@ -158,9 +153,10 @@ function fetchSourceData(sourceCalendarData){
           throw "Error: Encountered HTTP error " + urlResponse.getResponseCode() + " when accessing " + url; 
         }
       }
-      if ("preprocessor" in data)
-        text = data["preprocessor"](text, url);
-      const events = Array.from(text.matchAll(regex), match => match.groups);
+      const input = preprocessor ? preprocessor(text, url) : text;
+      const events = regex == null ? input : Array.from(input.matchAll(regex), match => match.groups);
+      if (!Array.isArray(events))
+        throw new TypeError("Failed extracting events: " + url);
       if (events.length == 0)
         console.log("*** Warning: No events parsed from " + url);
       result.push([events, data]);
@@ -225,7 +221,7 @@ function parseResponses(responses){
       var evt = new ICAL.Component("vevent");
 
       for (const key of ['uid', 'dtstart', 'dtend', 'duration', 'summary', 'location', 'description']) {
-        if (data.formatters[key])
+        if (data.formatters?.[key])
           var value = data.formatters[key](vars);
         else if (key in vars)
           var value = vars[key];
